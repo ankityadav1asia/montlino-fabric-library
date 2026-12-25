@@ -57,6 +57,9 @@ function html(c, fabrics) {
     <div class="cover-foot"><span>${fabrics.length} fabrics</span><span>${esc(widths)}${finishes ? ' · ' + esc(finishes) : ''}</span><span>${esc(date)}</span></div>
   </section>`;
 
+  const index = list => `<table class="index"><thead><tr><th></th><th>Code</th><th>Fabric</th></tr></thead><tbody>${list.map(f =>
+    `<tr><td><i style="background-image:url('../${f.images.thumb}')"></i></td><td class="code">${esc(f.code)}</td><td>${esc(f.name)}<small>${esc(f.weave)} · ${esc(f.category)}</small></td></tr>`).join('')}</tbody></table>`;
+
   const overview = `<section class="page">
     <header class="ph"><div class="eyebrow">The collection</div><h2>${esc(c.name)}</h2></header>
     <div class="cols">
@@ -76,12 +79,11 @@ function html(c, fabrics) {
         ${siteUrl ? `<p class="small"><b>Online library &amp; suit builder:</b> ${esc(siteUrl)}</p>` : ''}
       </div>
       <div>
-        <table class="index">
-          <thead><tr><th></th><th>Code</th><th>Fabric</th><th>Category</th></tr></thead>
-          <tbody>${fabrics.map(f => `<tr><td><i style="background-image:url('../${f.images.thumb}')"></i></td><td class="code">${esc(f.code)}</td><td>${esc(f.name)}</td><td>${esc(f.weave)} · ${esc(f.category)}</td></tr>`).join('')}</tbody>
-        </table>
+        ${index(fabrics.slice(0, 24))}
       </div>
-    </div>${foot()}</section>`;
+    </div>${foot()}</section>` + chunk(fabrics.slice(24), 48).map(list => `<section class="page">
+    <header class="ph"><div class="eyebrow">${esc(c.id)} · Index, continued</div><h2>${esc(c.name)}</h2></header>
+    <div class="cols even">${chunk(list, Math.max(24, Math.ceil(list.length / 2))).map(l => `<div>${index(l)}</div>`).join('')}</div>${foot()}</section>`).join('');
 
   const fabricPages = series.map(g => chunk(g.items, 4).map((items, i, all) => `<section class="page">
     <header class="ph"><div class="eyebrow">${esc(c.id)} · ${esc(g.items[0].weave)}${all.length > 1 ? ` · ${i + 1} / ${all.length}` : ''}</div><h2>${esc(g.name.charAt(0).toUpperCase() + g.name.slice(1))}</h2></header>
@@ -141,8 +143,10 @@ table{border-collapse:collapse;width:100%}
 .facts tr+tr th,.facts tr+tr td{border-top:.25mm solid #dcd5c8}
 .facts{margin-bottom:7mm}
 .index th{text-align:left;font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:#6c675f;font-weight:600;padding:0 2mm 2mm 0}
-.index td{padding:1.25mm 2mm 1.25mm 0;border-top:.25mm solid #dcd5c8;font-size:8.3pt;vertical-align:middle}
-.index td.code{white-space:nowrap}
+.index td{padding:.95mm 2mm .95mm 0;line-height:1.25;border-top:.25mm solid #dcd5c8;font-size:8.3pt;vertical-align:middle}
+.index td.code{white-space:nowrap;width:19mm}
+.index small{display:block;font-size:6.6pt;color:#8a847a;letter-spacing:.03em}
+.cols.even{grid-template-columns:1fr 1fr}
 .index td:first-child{width:10mm}
 .index i{display:block;width:8mm;height:6mm;border-radius:.7mm;background-size:cover;background-position:center}
 .fab-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8mm 9mm;height:222mm}
@@ -201,6 +205,9 @@ for a in sys.argv[2:]:
     await page.route('**/swatch.jpg', r => r.fulfill({ contentType: 'image/jpeg', body: fs.readFileSync(path.join(small, path.basename(path.dirname(new URL(r.request().url()).pathname)) + '.jpg')) }));
     await page.goto('file://' + htmlPath, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
+    // nothing may run into the page footer, however long the collection gets
+    const over = await page.$$eval('.page:not(.cover)', ps => ps.flatMap((p, i) => { const f = p.querySelector('footer').getBoundingClientRect().top; return [...p.querySelectorAll('*:not(footer):not(footer *)')].some(e => e.getBoundingClientRect().bottom > f + 1) ? [i + 2] : []; }));
+    if (over.length) throw new Error(`${c.id}: content runs over the footer on page ${over.join(', ')}`);
     await page.pdf({ path: pdfPath, format: 'A4', printBackground: true, preferCSSPageSize: true });
     fs.rmSync(small, { recursive: true, force: true });
     const kb = Math.round(fs.statSync(pdfPath).size / 1024);

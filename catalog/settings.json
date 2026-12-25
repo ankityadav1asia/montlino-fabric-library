@@ -1,7 +1,7 @@
 {
   "brand": "MONTLINO",
-  "label_width_cm": 6.0,
-  "label_width_note": "Physical width of the paper swatch label. It is the ruler the pipeline uses to convert pixels to centimetres (pattern repeat, on-model fabric scale). 6.0 cm is an assumption (standard 60 x 40 mm label) - measure one label and correct it here.",
+  "label_width_cm": 4.0,
+  "label_width_note": "Physical width of the paper swatch label. It is the ruler the pipeline uses to convert pixels to centimetres (pattern repeat, scale of the cloth on the model). 4.0 cm is an ESTIMATE from the photographs (compared with a finger resting on swatch WLS-21; plausible range 3.5 - 4.5). Measure one label and correct it here, then run process_swatches.py --rebuild.",
   "swatch_image_px": [
     1200,
     900

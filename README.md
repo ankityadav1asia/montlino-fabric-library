@@ -34,7 +34,7 @@ Remove a fabric: `python3 pipeline/process_swatches.py --remove WLS-12`. Re-proc
 
 ## Settings to complete (`catalog/`)
 
-* `settings.json` → `label_width_cm`: **assumed 6.0 cm.** Measure one label; all pattern repeats and the scale on the model follow from it.
+* `settings.json` → `label_width_cm`: **estimated at 4.0 cm** from the photographs (a finger next to the label), not measured. Measure one label, correct it and run `--rebuild`; all pattern repeats and the scale on the model follow from it.
 * `settings.json` → `contact.whatsapp_number`: empty. Until it is set, WhatsApp buttons open the contact picker.
 * `collections.json`: the collection name and text for WLS are a working title written from the labels.
 * `overrides.json`: optional manual crop for a difficult photo.

@@ -189,6 +189,7 @@ def identify(path: Path, db: dict, labels: dict, collections: dict, planned: dic
 def make_images(path: Path, ident: dict, settings: dict, override: dict | None) -> dict:
     """All image work for one photograph (runs in a worker process; touches only its own folder)."""
     cv2.setNumThreads(1)
+    cv2.setRNGSeed(7)                                       # same photograph → same result, every time
     full, work = load_photo(path)
     a = core.analyse(work, ident["name"], override)
     cb = settings.get("card_balance", {})

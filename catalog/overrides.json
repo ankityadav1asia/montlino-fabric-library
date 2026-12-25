@@ -7,5 +7,42 @@
       735
     ],
     "why": "top right corner of the swatch is curled over"
+  },
+  "1000204858.jpg": {
+    "period_px": [
+      176.7,
+      200.5
+    ],
+    "why": "WLS-25: only one horizontal check line is inside the flat area; spacing measured to the next line on the fold"
+  },
+  "1000204878.jpg": {
+    "rect": [
+      118,
+      246,
+      589,
+      655
+    ],
+    "why": "WLS-20: the cloth is puckered in the lower right corner"
+  },
+  "1000204910.jpg": {
+    "period_px": [
+      241.8,
+      294.5
+    ],
+    "why": "WLS-12: line spacing measured on the photo (automatic value was 7 % short)"
+  },
+  "1000204902.jpg": {
+    "period_px": [
+      242.4,
+      288.0
+    ],
+    "why": "WLS-14: line spacing measured on the photo (automatic value was 8 % short)"
+  },
+  "1000204862.jpg": {
+    "period_px": [
+      184.7,
+      214.5
+    ],
+    "why": "WLS-24: automatic value confirmed on the photo"
   }
 }

@@ -524,6 +524,17 @@ def find_period(bgr: np.ndarray, valid: np.ndarray, min_px: int = 80):
     return dict(px=px, py=py, sx=sx, sy=sy, cohx=cx, cohy=cy, score=float(score))
 
 
+def line_has_partner(bgr: np.ndarray, valid: np.ndarray, axis: int, period: float) -> bool:
+    """Is the strongest check line seen again one repeat away?  If only one line of the check is in
+    the picture along `axis` (0 = x, 1 = y) no method can measure the repeat: it must be confirmed."""
+    lab = cv2.cvtColor(cv2.GaussianBlur(bgr, (0, 0), 2.0), cv2.COLOR_BGR2LAB).astype(np.float32)
+    dev = np.linalg.norm(_band_profile(lab, valid, axis, 61), axis=1)
+    dev = np.convolve(dev, np.ones(7) / 7, mode="same")
+    n, edge = len(dev), 8
+    k = edge + int(np.argmax(dev[edge:n - edge]))
+    return any(edge <= k + d < n - edge for d in (period, -period))
+
+
 def periodic_template(lin_bgr: np.ndarray, valid: np.ndarray, px: float | None, py: float | None):
     """Mean log-luminance pattern obtained by folding the swatch onto one repeat."""
     Y = np.log(np.maximum(luminance(lin_bgr), 1e-4))

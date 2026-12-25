@@ -86,6 +86,11 @@ def analyse(img: np.ndarray, name: str | None = None, override: dict | None = No
     py = per["py"] if patterned else None
     if patterned and (px is None or py is None):
         notes.append("repeat could not be measured on one axis – fewer than 1.5 repeats visible")
+    if patterned and "period_px" not in override:
+        flat = sl.linear_to_srgb(lvl_lin)
+        for axis, per_, word in ((0, px, "across"), (1, py, "down")):
+            if per_ and not sl.line_has_partner(flat, valid, axis, per_):
+                notes.append(f"only one line of the check is in view {word} the swatch – measure the repeat and set period_px in catalog/overrides.json")
     if "period_px" in override:
         px, py = [(float(v) if v else None) for v in override["period_px"]]
         patterned = bool(px or py)
@@ -133,7 +138,10 @@ def _finish(a: dict, lin: np.ndarray, lab_m: np.ndarray, px, py, k: float) -> di
     spots = sl.lint_mask(bgr, clean_mask, unit)
     bgr, n_lint = sl.heal(bgr, spots, lab_m, px, py, unit)
     filled = sl.fill_label(bgr, lab_m, px, py)
-    tile, (tw, th), reps = sl.make_tile(filled, clean_mask, px, py, overlap=int((28 if px or py else 60) * k))
+    # plain cloth: the whole swatch, rebuilt label area included, gives a tile about twice as tall, so
+    # single slubs do not recur as often on the suit
+    tile_from = clean_mask if px or py else np.full_like(clean_mask, 255)
+    tile, (tw, th), reps = sl.make_tile(filled, tile_from, px, py, overlap=int((28 if px or py else 60) * k))
     return dict(clean=filled, tile=tile, tile_px=(tw, th), repeats=reps, palette=sl.palette(filled), scale=k, lint=n_lint)
 
 
