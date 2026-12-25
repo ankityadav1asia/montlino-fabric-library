@@ -1,0 +1,10 @@
+{
+  "WLS": {
+    "name": "Wool · Linen · Silk",
+    "short": "WLS Collection",
+    "tagline": "Wool, linen and silk blends with a touch of Lycra",
+    "description": "Wool, linen and silk blends with Lycra for stretch, 58 inch wide, Biella finish. Twill and hopsack plains with matching windowpanes, plaid and checks, so jackets and trousers can be paired within one colour story.",
+    "default_weave": "Twill",
+    "note": "Collection name and text were written for the prototype from the swatch labels (code prefix WLS) - replace with MONTLINO's own wording."
+  }
+}

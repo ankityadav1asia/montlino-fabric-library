@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MONTLINO · Digital Fabric Library</title>
+<meta name="description" content="MONTLINO digital fabric library – search every fabric by collection, code, colour and pattern.">
+<meta name="theme-color" content="#f5f2ec">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="library-page">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">MONTLINO<small>DIGITAL FABRIC LIBRARY</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Library</a>
+      <a href="builder.html">Suit Builder</a>
+      <a href="automation.html">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow">Fabric library</div>
+      <h1>Every swatch, digitised.</h1>
+      <p>Search by fabric code, collection, composition, colour or pattern. Open any fabric for the full specification, the original swatch photograph and a one-tap try-on in the suit builder.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="lib wrap">
+    <!-- Desktop: filter panel on the left. Phone and tablet: the same form moves into the #fsheet dialog. -->
+    <aside class="fpanel" id="fpanel" aria-label="Filters">
+      <div class="fp-head"><h2>Filters</h2><button type="button" class="linkbtn" data-clear-all hidden>Clear all</button></div>
+      <div id="fpanel-slot">
+        <form class="ff" id="ff" autocomplete="off">
+          <div class="ff-field"><label for="f-collection">Collection</label><select id="f-collection" data-filter="collection"></select></div>
+          <div class="ff-field"><label for="f-code">Fabric code</label><input id="f-code" data-filter="code" type="search" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></div>
+          <div class="ff-field"><label for="f-name">Name or description</label><input id="f-name" data-filter="name" type="search" enterkeyhint="done"></div>
+          <div class="ff-field"><label for="f-comp">Composition</label><input id="f-comp" data-filter="comp" type="search" autocapitalize="none" spellcheck="false" enterkeyhint="done"></div>
+          <fieldset><legend>Pattern</legend><div class="fopts" id="f-pattern"></div></fieldset>
+          <fieldset><legend>Weave</legend><div class="fopts" id="f-weave"></div></fieldset>
+          <fieldset><legend>Colour</legend><div class="fopts colours" id="f-colour"></div></fieldset>
+        </form>
+      </div>
+    </aside>
+
+    <div class="lib-main">
+      <div class="toolbar">
+        <form class="search" id="search" role="search" autocomplete="off">
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" inputmode="search" enterkeyhint="search" autocapitalize="none" spellcheck="false" placeholder="Search fabrics" aria-label="Search all fabrics">
+            <button type="button" class="clear" id="clear" aria-label="Clear search" hidden>×</button>
+          </div>
+          <button type="button" class="btn ghost open-filters" id="open-filters" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filters<span class="badge" id="badge" hidden></span></button>
+        </form>
+      </div>
+      <div class="bar-row">
+        <p class="count" id="count" aria-live="polite" tabindex="-1">Loading fabrics…</p>
+        <select id="sort" aria-label="Sort by">
+          <option value="code">Sort: Code</option>
+          <option value="name">Sort: Name</option>
+          <option value="colour">Sort: Colour</option>
+          <option value="new">Sort: Newest</option>
+        </select>
+        <div class="viewtoggle" role="group" aria-label="View">
+          <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10"/></svg></button>
+        </div>
+      </div>
+      <div class="fchips" id="active" role="group" aria-label="Active filters" hidden></div>
+      <div id="results"></div>
+      <nav class="pager" id="pager" aria-label="Pages" hidden></nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>MONTLINO · Digital fabric library – assessment prototype, not an official MONTLINO website. Images are produced from the supplied swatch photographs; colours vary by screen.</div>
+    <div><a href="automation.html">Add a new fabric</a> · <a href="data/fabrics.json">Data (JSON)</a></div>
+  </div>
+</footer>
+
+<dialog class="fsheet" id="fsheet" aria-labelledby="fs-title">
+  <div class="fs-head"><h2 id="fs-title">Filters</h2><button type="button" class="linkbtn" data-clear-all hidden>Clear all</button><button type="button" class="x" id="fs-close" aria-label="Close filters">×</button></div>
+  <div class="fs-body" id="fsheet-slot"></div>
+  <div class="fs-foot"><button type="button" class="btn" id="fs-show"><span aria-live="polite" id="fs-count">Show fabrics</span></button></div>
+</dialog>
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/library.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+opencv-python-headless>=4.9
+numpy>=1.26
+scipy>=1.11
+rapidocr-onnxruntime>=1.3        # local label OCR (optional – the pipeline runs without it)
+# anthropic                      # optional: Claude vision label reader (pipeline/label_reader.py)

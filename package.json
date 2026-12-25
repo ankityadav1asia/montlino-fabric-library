@@ -1,0 +1,13 @@
+{
+  "name": "montlino-digital-fabric-library",
+  "private": true,
+  "description": "MONTLINO digital fabric library, collection PDF catalogues and virtual suit builder",
+  "scripts": {
+    "catalogue": "node pipeline/build_catalogue.cjs",
+    "build": "bash pipeline/build_all.sh",
+    "serve": "python3 -m http.server 8080 --directory site"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

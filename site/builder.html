@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MONTLINO · Virtual Suit Builder</title>
+<meta name="description" content="Combine any MONTLINO jacket and trouser fabric on a model, instantly.">
+<meta name="theme-color" content="#f5f2ec">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/builder.css">
+</head>
+<body class="builder-page">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">MONTLINO<small>VIRTUAL SUIT BUILDER</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Library</a>
+      <a href="builder.html" aria-current="page">Suit Builder</a>
+      <a href="automation.html">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main class="builder wrap" id="builder">
+  <h1 class="vh">Virtual suit builder</h1>
+
+  <section class="stage-col" aria-label="Model">
+    <div class="stage" id="stage" tabindex="0" aria-label="Picture of the suit. Plus and minus zoom, arrow keys move, zero fits the whole model.">
+      <canvas id="model" role="img" aria-label="Model wearing the selected jacket and trousers"></canvas>
+      <div class="loading" id="loading">Loading model…</div>
+      <div class="progress" aria-hidden="true"></div>
+      <div class="before-tag" id="before-tag" hidden></div>
+      <div class="tools tools-l" role="group" aria-label="History">
+        <button class="tool" id="undo" title="Undo the last choice" disabled><i><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></i>Undo</button>
+        <button class="tool" id="redo" title="Redo" disabled><i><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></i>Redo</button>
+        <button class="tool" id="compare" title="Press and hold to see the previous look" disabled><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 2v20M4 12h8M4 8h8M4 16h8"/></svg></i>Before</button>
+      </div>
+      <div class="tools tools-r" role="group" aria-label="Picture">
+        <button class="tool" id="zoom" title="Zoom in on the cloth"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/><path class="plus" d="M11 8v6"/></svg></i><span id="zoom-label">Zoom</span></button>
+        <button class="tool" id="swap" title="Swap the jacket and trouser fabrics"><i><svg viewBox="0 0 24 24"><path d="M7 4v16m0 0-4-4m4 4 4-4M17 20V4m0 0-4 4m4-4 4 4"/></svg></i>Swap</button>
+        <button class="tool" id="shuffle" title="Try a random combination"><i><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></i>Surprise</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="picker" id="picker" aria-label="Fabric and style">
+    <div class="pins" id="pins">
+      <div class="tabs" id="tabs" role="group" aria-label="Step" hidden>
+        <button data-view="fabric" id="tab-fabric" aria-pressed="true">Fabric</button>
+        <button data-view="style" id="tab-style" aria-pressed="false"><span>Style</span><b id="cur-style"></b></button>
+      </div>
+      <div class="seg" role="group" aria-label="Garment">
+        <button id="tab-jacket" data-part="jacket" aria-pressed="true"><i id="th-jacket"></i><span>Jacket</span><b id="cur-jacket">—</b></button>
+        <button id="tab-trousers" data-part="trousers" aria-pressed="false"><i id="th-trousers"></i><span>Trousers</span><b id="cur-trousers">—</b></button>
+      </div>
+    </div>
+
+    <div class="view" id="view-fabric">
+      <div class="picker-tools">
+        <a class="detail" id="detail" href="index.html"></a>
+        <label class="switch" title="When on, choosing a fabric dresses the whole suit in it"><input type="checkbox" id="suit"><span>Full suit</span></label>
+        <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" type="search" placeholder="Code or name" aria-label="Search fabrics by code or name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+        <div class="filters" id="pfilters" role="group" aria-label="Filter fabrics"></div>
+      </div>
+      <p class="vh" id="count" role="status"></p>
+      <div class="swatches" id="swatches" role="group" aria-label="Fabrics"></div>
+    </div>
+
+    <div class="view" id="view-style" hidden></div>
+  </section>
+
+  <aside class="side" id="side" aria-label="Your combination">
+    <div class="summary" id="summary"></div>
+    <div class="cta" id="cta">
+      <button class="act" id="open-saved" title="Saved looks" aria-expanded="false" aria-controls="saved-wrap" hidden><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3"/></svg><span>Looks</span><em id="saved-n"></em></button>
+      <button class="act" id="save" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5S3.2 15.6 3.2 9.3A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.6c0 6.3-8.8 11.2-8.8 11.2z"/></svg><span id="save-label">Save</span></button>
+      <button class="act" id="share"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3m0 0L8 7m4-4 4 4"/></svg><span>Share</span></button>
+      <button class="act main" id="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span>Download</span></button>
+    </div>
+    <div class="sharebox" id="sharebox" role="dialog" aria-label="Share this combination" hidden>
+      <div class="box-head"><b>Share this combination</b><button class="x" data-close aria-label="Close">×</button></div>
+      <a class="btn accent" id="share-wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="btn ghost" id="share-copy">Copy link</button>
+      <p class="note">The message carries both fabric codes and a link that opens this exact look. To send the picture as well, download it first and attach it.</p>
+    </div>
+    <div class="saved" id="saved-wrap" hidden>
+      <div class="box-head"><b>Saved looks</b><button class="x" data-close aria-label="Close">×</button></div>
+      <div class="saved-list" id="saved"></div>
+    </div>
+  </aside>
+</main>
+<p class="vh" id="live" role="status"></p>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/builder.js"></script>
+</body>
+</html>

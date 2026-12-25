@@ -1,0 +1,1640 @@
+{
+ "brand": "MONTLINO",
+ "updated": "2026-12-25",
+ "scale": {
+  "label_width_cm": 6.0,
+  "note": "Centimetre values are derived from the label width."
+ },
+ "contact": {
+  "whatsapp_number": ""
+ },
+ "collections": [
+  {
+   "id": "WLS",
+   "name": "Wool · Linen · Silk",
+   "short": "WLS Collection",
+   "tagline": "Wool, linen and silk blends with a touch of Lycra",
+   "description": "Wool, linen and silk blends with Lycra for stretch, 58 inch wide, Biella finish. Twill and hopsack plains with matching windowpanes, plaid and checks, so jackets and trousers can be paired within one colour story.",
+   "default_weave": "Twill",
+   "note": "Collection name and text were written for the prototype from the swatch labels (code prefix WLS) - replace with MONTLINO's own wording.",
+   "count": 22,
+   "pdf": "catalogues/MONTLINO-WLS-Collection.pdf"
+  }
+ ],
+ "fabrics": [
+  {
+   "code": "WLS-01",
+   "collection": "WLS",
+   "name": "Cherry Blossom",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Twill",
+   "colour_family": "Pink",
+   "palette": [
+    "#974873",
+    "#8f426c",
+    "#a0537d"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-01/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-01/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-01/tile.jpg",
+    "source": "fabrics/WLS/WLS-01/source.jpg",
+    "label": "fabrics/WLS/WLS-01/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.25,
+    "h_cm": 12.1,
+    "w_px": 1000,
+    "h_px": 632,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204950.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": 1.5,
+    "pattern_score": 0.24,
+    "lint_removed": 3,
+    "photo_area": [
+     0.1549,
+     0.3058,
+     0.9323,
+     0.6787
+    ]
+   }
+  },
+  {
+   "code": "WLS-02",
+   "collection": "WLS",
+   "name": "Opulent Tangerine",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Twill",
+   "colour_family": "Orange",
+   "palette": [
+    "#975e3c",
+    "#905533",
+    "#a26948"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-02/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-02/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-02/tile.jpg",
+    "source": "fabrics/WLS/WLS-02/source.jpg",
+    "label": "fabrics/WLS/WLS-02/label.jpg"
+   },
+   "tile": {
+    "w_cm": 17.02,
+    "h_cm": 9.65,
+    "w_px": 1000,
+    "h_px": 568,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204946.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -10.0,
+    "pattern_score": 0.21,
+    "lint_removed": 1,
+    "photo_area": [
+     0.0638,
+     0.35,
+     0.9362,
+     0.6953
+    ]
+   }
+  },
+  {
+   "code": "WLS-03",
+   "collection": "WLS",
+   "name": "Sand Dune",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Twill",
+   "colour_family": "Beige",
+   "palette": [
+    "#b5ae8d",
+    "#bcb593",
+    "#b1a986"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-03/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-03/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-03/tile.jpg",
+    "source": "fabrics/WLS/WLS-03/source.jpg",
+    "label": "fabrics/WLS/WLS-03/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.51,
+    "h_cm": 10.45,
+    "w_px": 1000,
+    "h_px": 536,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204942.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -4.5,
+    "pattern_score": 0.38,
+    "lint_removed": 2,
+    "photo_area": [
+     0.0911,
+     0.3224,
+     0.8971,
+     0.6768
+    ]
+   }
+  },
+  {
+   "code": "WLS-04",
+   "collection": "WLS",
+   "name": "Monsoon Grey",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Twill",
+   "colour_family": "Grey",
+   "palette": [
+    "#717470",
+    "#6a6d68",
+    "#7b7e7a"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-04/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-04/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-04/tile.jpg",
+    "source": "fabrics/WLS/WLS-04/source.jpg",
+    "label": "fabrics/WLS/WLS-04/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.74,
+    "h_cm": 11.8,
+    "w_px": 1000,
+    "h_px": 600,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204938.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -0.75,
+    "pattern_score": 0.29,
+    "lint_removed": 1,
+    "photo_area": [
+     0.1211,
+     0.3274,
+     0.8893,
+     0.6924
+    ]
+   }
+  },
+  {
+   "code": "WLS-05",
+   "collection": "WLS",
+   "name": "Lush Turquoise",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Twill",
+   "colour_family": "Teal",
+   "palette": [
+    "#5b9496",
+    "#558e90",
+    "#669c9e"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-05/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-05/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-05/tile.jpg",
+    "source": "fabrics/WLS/WLS-05/source.jpg",
+    "label": "fabrics/WLS/WLS-05/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.59,
+    "h_cm": 11.97,
+    "w_px": 1000,
+    "h_px": 608,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204934.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -1.5,
+    "pattern_score": 0.25,
+    "lint_removed": 1,
+    "photo_area": [
+     0.1029,
+     0.3343,
+     0.9076,
+     0.6973
+    ]
+   }
+  },
+  {
+   "code": "WLS-06",
+   "collection": "WLS",
+   "name": "Marine Turquoise",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Twill",
+   "colour_family": "Teal",
+   "palette": [
+    "#587d84",
+    "#4f747b",
+    "#65898e"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-06/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-06/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-06/tile.jpg",
+    "source": "fabrics/WLS/WLS-06/source.jpg",
+    "label": "fabrics/WLS/WLS-06/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.46,
+    "h_cm": 11.88,
+    "w_px": 1000,
+    "h_px": 608,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204930.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": 1.0,
+    "pattern_score": 0.23,
+    "lint_removed": 0,
+    "photo_area": [
+     0.0521,
+     0.3183,
+     0.888,
+     0.6797
+    ]
+   }
+  },
+  {
+   "code": "WLS-07",
+   "collection": "WLS",
+   "name": "Coral Blue",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Twill",
+   "colour_family": "Blue",
+   "palette": [
+    "#3d66c1",
+    "#476cc4",
+    "#5376c7"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-07/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-07/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-07/tile.jpg",
+    "source": "fabrics/WLS/WLS-07/source.jpg",
+    "label": "fabrics/WLS/WLS-07/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.55,
+    "h_cm": 11.95,
+    "w_px": 1000,
+    "h_px": 608,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204926.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -1.75,
+    "pattern_score": 0.32,
+    "lint_removed": 2,
+    "photo_area": [
+     0.1667,
+     0.3449,
+     0.9518,
+     0.7061
+    ]
+   }
+  },
+  {
+   "code": "WLS-08",
+   "collection": "WLS",
+   "name": "Moroccan Blue",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Twill",
+   "colour_family": "Blue",
+   "palette": [
+    "#424e8a",
+    "#394682",
+    "#4c5992"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-08/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-08/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-08/tile.jpg",
+    "source": "fabrics/WLS/WLS-08/source.jpg",
+    "label": "fabrics/WLS/WLS-08/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.32,
+    "h_cm": 11.68,
+    "w_px": 1000,
+    "h_px": 608,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204922.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -0.5,
+    "pattern_score": 0.33,
+    "lint_removed": 1,
+    "photo_area": [
+     0.1159,
+     0.3402,
+     0.9297,
+     0.6973
+    ]
+   }
+  },
+  {
+   "code": "WLS-10",
+   "collection": "WLS",
+   "name": "Moroccan Blue Plaid",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Plaid",
+   "weave": "Twill",
+   "colour_family": "Blue",
+   "palette": [
+    "#4d61a9",
+    "#5971bf",
+    "#415192"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-10/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-10/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-10/tile.jpg",
+    "source": "fabrics/WLS/WLS-10/source.jpg",
+    "label": "fabrics/WLS/WLS-10/label.jpg"
+   },
+   "tile": {
+    "w_cm": 16.23,
+    "h_cm": 9.07,
+    "w_px": 960,
+    "h_px": 536,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    8.1,
+    9.1
+   ],
+   "source_photo": "1000204918.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -2.25,
+    "pattern_score": 0.51,
+    "lint_removed": 0,
+    "photo_area": [
+     0.0612,
+     0.355,
+     0.888,
+     0.7148
+    ]
+   }
+  },
+  {
+   "code": "WLS-11",
+   "collection": "WLS",
+   "name": "Cherry Blossom Windowpane",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Windowpane",
+   "weave": "Twill",
+   "colour_family": "Pink",
+   "palette": [
+    "#a64e6f",
+    "#b35c7c",
+    "#90648e"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-11/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-11/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-11/tile.jpg",
+    "source": "fabrics/WLS/WLS-11/source.jpg",
+    "label": "fabrics/WLS/WLS-11/label.jpg"
+   },
+   "tile": {
+    "w_cm": 18.04,
+    "h_cm": 10.85,
+    "w_px": 1000,
+    "h_px": 600,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    9.0,
+    10.8
+   ],
+   "source_photo": "1000204914.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -3.0,
+    "pattern_score": 0.58,
+    "lint_removed": 1,
+    "photo_area": [
+     0.0612,
+     0.3778,
+     0.9036,
+     0.7314
+    ]
+   }
+  },
+  {
+   "code": "WLS-12",
+   "collection": "WLS",
+   "name": "Opulent Tangerine Windowpane",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Windowpane",
+   "weave": "Twill",
+   "colour_family": "Orange",
+   "palette": [
+    "#965f3e",
+    "#a26c4d",
+    "#846959"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-12/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-12/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-12/tile.jpg",
+    "source": "fabrics/WLS/WLS-12/source.jpg",
+    "label": "fabrics/WLS/WLS-12/label.jpg"
+   },
+   "tile": {
+    "w_cm": 17.9,
+    "h_cm": 10.17,
+    "w_px": 1000,
+    "h_px": 568,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    9.0,
+    10.2
+   ],
+   "source_photo": "1000204910.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -2.25,
+    "pattern_score": 0.47,
+    "lint_removed": 3,
+    "photo_area": [
+     0.043,
+     0.3446,
+     0.8581,
+     0.6895
+    ]
+   }
+  },
+  {
+   "code": "WLS-13",
+   "collection": "WLS",
+   "name": "Sand Dune Windowpane",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Windowpane",
+   "weave": "Twill",
+   "colour_family": "Beige",
+   "palette": [
+    "#b2af91",
+    "#a5a491",
+    "#8f99a0"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-13/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-13/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-13/tile.jpg",
+    "source": "fabrics/WLS/WLS-13/source.jpg",
+    "label": "fabrics/WLS/WLS-13/label.jpg"
+   },
+   "tile": {
+    "w_cm": 17.63,
+    "h_cm": 11.14,
+    "w_px": 1000,
+    "h_px": 632,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    8.8,
+    11.1
+   ],
+   "source_photo": "1000204906.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -1.25,
+    "pattern_score": 1.03,
+    "lint_removed": 3,
+    "photo_area": [
+     0.1471,
+     0.3718,
+     0.9557,
+     0.7178
+    ]
+   }
+  },
+  {
+   "code": "WLS-14",
+   "collection": "WLS",
+   "name": "Coral Blue Windowpane",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Windowpane",
+   "weave": "Twill",
+   "colour_family": "Blue",
+   "palette": [
+    "#344ba3",
+    "#3f58aa",
+    "#415489"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-14/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-14/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-14/tile.jpg",
+    "source": "fabrics/WLS/WLS-14/source.jpg",
+    "label": "fabrics/WLS/WLS-14/label.jpg"
+   },
+   "tile": {
+    "w_cm": 18.08,
+    "h_cm": 9.89,
+    "w_px": 1000,
+    "h_px": 544,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    9.0,
+    9.9
+   ],
+   "source_photo": "1000204902.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -1.25,
+    "pattern_score": 0.49,
+    "lint_removed": 0,
+    "photo_area": [
+     0.0872,
+     0.3487,
+     0.9193,
+     0.7402
+    ]
+   }
+  },
+  {
+   "code": "WLS-15",
+   "collection": "WLS",
+   "name": "Sky Blue Windowpane",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Windowpane",
+   "weave": "Twill",
+   "colour_family": "Blue",
+   "palette": [
+    "#4569c5",
+    "#5575cc",
+    "#6d668a"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-15/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-15/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-15/tile.jpg",
+    "source": "fabrics/WLS/WLS-15/source.jpg",
+    "label": "fabrics/WLS/WLS-15/label.jpg"
+   },
+   "tile": {
+    "w_cm": 15.76,
+    "h_cm": 9.36,
+    "w_px": 936,
+    "h_px": 560,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    7.9,
+    9.4
+   ],
+   "source_photo": "1000204898.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -2.25,
+    "pattern_score": 1.07,
+    "lint_removed": 5,
+    "photo_area": [
+     0.0768,
+     0.3423,
+     0.9167,
+     0.6865
+    ]
+   }
+  },
+  {
+   "code": "WLS-16",
+   "collection": "WLS",
+   "name": "Moroccan Blue Windowpane",
+   "composition": "78% Wool 11% Linen 8% Silk 3% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 8,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 3,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Windowpane",
+   "weave": "Twill",
+   "colour_family": "Blue",
+   "palette": [
+    "#3e488a",
+    "#485292",
+    "#5662a1"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-16/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-16/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-16/tile.jpg",
+    "source": "fabrics/WLS/WLS-16/source.jpg",
+    "label": "fabrics/WLS/WLS-16/label.jpg"
+   },
+   "tile": {
+    "w_cm": 16.26,
+    "h_cm": 9.88,
+    "w_px": 872,
+    "h_px": 528,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    8.1,
+    9.9
+   ],
+   "source_photo": "1000204894.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -2.0,
+    "pattern_score": 0.65,
+    "lint_removed": 0,
+    "photo_area": [
+     0.1237,
+     0.3625,
+     0.8555,
+     0.6738
+    ]
+   }
+  },
+  {
+   "code": "WLS-17",
+   "collection": "WLS",
+   "name": "Light Grey Hopsack",
+   "composition": "88% Wool 5% Linen 6% Silk 1% Lycra",
+   "composition_parts": [
+    {
+     "pct": 88,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 5,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 6,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 1,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Hopsack",
+   "colour_family": "Grey",
+   "palette": [
+    "#9ea098",
+    "#a6a79f",
+    "#969890"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-17/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-17/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-17/tile.jpg",
+    "source": "fabrics/WLS/WLS-17/source.jpg",
+    "label": "fabrics/WLS/WLS-17/label.jpg"
+   },
+   "tile": {
+    "w_cm": 20.15,
+    "h_cm": 10.27,
+    "w_px": 1000,
+    "h_px": 512,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204890.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -1.0,
+    "pattern_score": 0.21,
+    "lint_removed": 0,
+    "photo_area": [
+     0.1081,
+     0.3369,
+     0.8646,
+     0.6367
+    ]
+   }
+  },
+  {
+   "code": "WLS-18",
+   "collection": "WLS",
+   "name": "Steel Grey Hopsack",
+   "composition": "88% Wool 5% Linen 6% Silk 1% Lycra",
+   "composition_parts": [
+    {
+     "pct": 88,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 5,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 6,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 1,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Hopsack",
+   "colour_family": "Grey",
+   "palette": [
+    "#8c8d89",
+    "#838480",
+    "#969793"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-18/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-18/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-18/tile.jpg",
+    "source": "fabrics/WLS/WLS-18/source.jpg",
+    "label": "fabrics/WLS/WLS-18/label.jpg"
+   },
+   "tile": {
+    "w_cm": 12.15,
+    "h_cm": 14.0,
+    "w_px": 640,
+    "h_px": 744,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204886.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -4.75,
+    "pattern_score": 0.2,
+    "lint_removed": 2,
+    "photo_area": [
+     0.1055,
+     0.3333,
+     0.849,
+     0.624
+    ]
+   }
+  },
+  {
+   "code": "WLS-19",
+   "collection": "WLS",
+   "name": "Marine Blue Hopsack",
+   "composition": "88% Wool 5% Linen 6% Silk 1% Lycra",
+   "composition_parts": [
+    {
+     "pct": 88,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 5,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 6,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 1,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Hopsack",
+   "colour_family": "Blue",
+   "palette": [
+    "#485f9a",
+    "#405590",
+    "#566ba4"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-19/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-19/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-19/tile.jpg",
+    "source": "fabrics/WLS/WLS-19/source.jpg",
+    "label": "fabrics/WLS/WLS-19/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.48,
+    "h_cm": 9.36,
+    "w_px": 1000,
+    "h_px": 480,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204882.jpg",
+   "photo_px": [
+    1659,
+    2212
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -3.0,
+    "pattern_score": 0.27,
+    "lint_removed": 1,
+    "photo_area": [
+     0.1315,
+     0.3912,
+     0.8711,
+     0.6748
+    ]
+   }
+  },
+  {
+   "code": "WLS-21",
+   "collection": "WLS",
+   "name": "Opulent Tangerine Hopsack",
+   "composition": "88% Wool 5% Linen 6% Silk 1% Lycra",
+   "composition_parts": [
+    {
+     "pct": 88,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 5,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 6,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 1,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Solid",
+   "weave": "Hopsack",
+   "colour_family": "Orange",
+   "palette": [
+    "#805032",
+    "#7a4a2c",
+    "#895739"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-21/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-21/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-21/tile.jpg",
+    "source": "fabrics/WLS/WLS-21/source.jpg",
+    "label": "fabrics/WLS/WLS-21/label.jpg"
+   },
+   "tile": {
+    "w_cm": 19.59,
+    "h_cm": 9.13,
+    "w_px": 448,
+    "h_px": 208,
+    "repeats": [
+     1,
+     1
+    ]
+   },
+   "pattern_repeat_cm": null,
+   "source_photo": "1000204981.jpg",
+   "photo_px": [
+    768,
+    1024
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": 0.0,
+    "pattern_score": 0.33,
+    "lint_removed": 4,
+    "photo_area": [
+     0.1458,
+     0.3915,
+     0.8607,
+     0.6514
+    ]
+   }
+  },
+  {
+   "code": "WLS-22",
+   "collection": "WLS",
+   "name": "Steel Grey Hopsack Windowpane",
+   "composition": "78% Wool 11% Linen 10% Silk 1% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 10,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 1,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Windowpane",
+   "weave": "Hopsack",
+   "colour_family": "Grey",
+   "palette": [
+    "#888b8c",
+    "#7e8387",
+    "#909696"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-22/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-22/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-22/tile.jpg",
+    "source": "fabrics/WLS/WLS-22/source.jpg",
+    "label": "fabrics/WLS/WLS-22/label.jpg"
+   },
+   "tile": {
+    "w_cm": 18.09,
+    "h_cm": 10.16,
+    "w_px": 424,
+    "h_px": 240,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    9.0,
+    10.2
+   ],
+   "source_photo": "1000204978.jpg",
+   "photo_px": [
+    768,
+    1024
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": 0.0,
+    "pattern_score": 0.37,
+    "lint_removed": 11,
+    "photo_area": [
+     0.1615,
+     0.39,
+     0.849,
+     0.6543
+    ]
+   }
+  },
+  {
+   "code": "WLS-23",
+   "collection": "WLS",
+   "name": "Marine Blue Hopsack Windowpane",
+   "composition": "78% Wool 11% Linen 10% Silk 1% Lycra",
+   "composition_parts": [
+    {
+     "pct": 78,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 11,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 10,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 1,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Windowpane",
+   "weave": "Hopsack",
+   "colour_family": "Blue",
+   "palette": [
+    "#364573",
+    "#404b69",
+    "#42507f"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-23/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-23/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-23/tile.jpg",
+    "source": "fabrics/WLS/WLS-23/source.jpg",
+    "label": "fabrics/WLS/WLS-23/label.jpg"
+   },
+   "tile": {
+    "w_cm": 18.52,
+    "h_cm": 10.52,
+    "w_px": 424,
+    "h_px": 240,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    9.3,
+    10.5
+   ],
+   "source_photo": "1000204975.jpg",
+   "photo_px": [
+    768,
+    1024
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": 0.0,
+    "pattern_score": 0.46,
+    "lint_removed": 3,
+    "photo_area": [
+     0.1172,
+     0.3895,
+     0.8268,
+     0.6611
+    ]
+   }
+  },
+  {
+   "code": "WLS-24",
+   "collection": "WLS",
+   "name": "Sand Dune Hopsack Checks",
+   "composition": "88% Wool 5% Linen 6% Silk 1% Lycra",
+   "composition_parts": [
+    {
+     "pct": 88,
+     "fibre": "Wool"
+    },
+    {
+     "pct": 5,
+     "fibre": "Linen"
+    },
+    {
+     "pct": 6,
+     "fibre": "Silk"
+    },
+    {
+     "pct": 1,
+     "fibre": "Lycra"
+    }
+   ],
+   "width": "58 inch",
+   "finish": "Biella finish",
+   "category": "Checks",
+   "weave": "Hopsack",
+   "colour_family": "Beige",
+   "palette": [
+    "#b4ad8e",
+    "#afa583",
+    "#a7a491"
+   ],
+   "images": {
+    "swatch": "fabrics/WLS/WLS-24/swatch.jpg",
+    "thumb": "fabrics/WLS/WLS-24/thumb.jpg",
+    "tile": "fabrics/WLS/WLS-24/tile.jpg",
+    "source": "fabrics/WLS/WLS-24/source.jpg",
+    "label": "fabrics/WLS/WLS-24/label.jpg"
+   },
+   "tile": {
+    "w_cm": 16.69,
+    "h_cm": 9.65,
+    "w_px": 368,
+    "h_px": 216,
+    "repeats": [
+     2,
+     1
+    ]
+   },
+   "pattern_repeat_cm": [
+    8.3,
+    9.7
+   ],
+   "source_photo": "1000204972.jpg",
+   "photo_px": [
+    768,
+    1024
+   ],
+   "added": "2026-12-25",
+   "qa": {
+    "status": "ok",
+    "label_source": "verified",
+    "notes": [],
+    "rotation_deg": -1.25,
+    "pattern_score": 0.63,
+    "lint_removed": 1,
+    "photo_area": [
+     0.1302,
+     0.4223,
+     0.8073,
+     0.6758
+    ]
+   }
+  }
+ ]
+}
