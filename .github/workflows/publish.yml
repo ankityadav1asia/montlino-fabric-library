@@ -1,0 +1,18 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: |
+          for z in montlino-*.zip; do [ -f "$z" ] && unzip -oq "$z" && rm "$z" && touch /tmp/unpacked; done
+          bash pipeline/publish.sh
