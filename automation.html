@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONTLINO · How it works – AI &amp; automation</title>
+<meta name="theme-color" content="#f5f2ec">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.doc{max-width:900px;margin:0 auto;padding:34px 20px 20px}
+.doc h1{font-size:clamp(32px,5vw,52px);margin:6px 0 10px}
+.doc h2{font-size:30px;margin:44px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.doc h3{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.04em;margin:22px 0 6px}
+.doc p,.doc li{color:#3a3732}.doc p{margin:8px 0}.doc ul,.doc ol{padding-left:20px;margin:8px 0}.doc li{margin:5px 0}
+.lead{font-family:var(--serif);font-size:22px;line-height:1.35;color:var(--ink)!important}
+.doc code{overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;counter-reset:s;margin:16px 0;padding:0;list-style:none}
+.flow li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px 13px 56px;position:relative;margin:0}
+.flow li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
+.flow b{display:block;color:var(--ink)}
+.flow span{font-size:13.5px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tbl thead th{border-top:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:#efeae0}
+.tbl td.r,.tbl th.r{text-align:right;white-space:nowrap}
+.tbl tfoot td{font-weight:600;background:#efeae0}
+.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+code{background:#ebe5d9;padding:1px 5px;border-radius:4px}
+pre{background:#1c1b19;color:#e9e4d8;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.5}
+.status{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.built{background:#dcebdf;color:#1f5a3c}.next{background:#f3e7c7;color:#735600}
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">MONTLINO<small>DIGITAL FABRIC LIBRARY</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Library</a>
+      <a href="builder.html">Suit Builder</a>
+      <a href="automation.html" aria-current="page">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="eyebrow">Task 3 · AI &amp; automation</div>
+  <h1>From a phone photo to the library, the PDF and WhatsApp.</h1>
+  <p class="lead">Everything on this site is generated from the swatch photographs by one pipeline. Adding a fabric means adding a photo – the digital image, the catalogue entry, the collection PDF and the suit-builder texture are produced without anyone opening Photoshop or editing a web page.</p>
+  <div class="callout" id="submission"><b>Everything submitted, in one place.</b>
+    <a href="index.html">Digital fabric library</a> · <a href="catalogues/MONTLINO-WLS-Collection.pdf">Collection PDF</a> · <a href="builder.html">Virtual suit builder</a> · <span data-video><a href="#video">Screen recording</a> · </span><a href="#tools">Tools used</a> · <a href="#costs">Running costs</a></div>
+  <video id="video" data-video controls preload="none" playsinline poster="demo-poster.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line);background:#1c1b19;aspect-ratio:16/9"><source src="demo.mp4" type="video/mp4"></video>
+  <p data-video style="font-size:13px;color:var(--muted)">The complete process, recorded live: a new swatch photo goes through the pipeline, then the library, the PDF and the suit builder on desktop and phone. No sound.</p>
+  <div class="toc">
+    <a class="chip" href="#photo">1 · Photo → digital fabric</a><a class="chip" href="#organise">2 · Collections</a><a class="chip" href="#pdf">3 · PDFs</a>
+    <a class="chip" href="#add">4 · Adding fabrics</a><a class="chip" href="#integrate">5 · Website &amp; WhatsApp</a><a class="chip" href="#tools">Tools</a><a class="chip" href="#costs">Running costs</a>
+  </div>
+  <p style="margin-top:14px"><span class="status built">Built</span> = working in this prototype and used to produce what you see. <span class="status next">Next step</span> = designed, not yet built.</p>
+
+  <h2 id="photo">1 · Converting swatch photographs into digital fabric images <span class="status built">Built</span></h2>
+  <p>Script: <code>pipeline/process_swatches.py</code>. It produced all 24 fabrics in the library with no retouching in an image editor. Five photos needed a number set by hand: the crop of WLS-04 and WLS-20, where the cloth is curled or puckered, and the check height of WLS-12, 14 and 25 (see step 5). Processing takes a few seconds per photograph on an ordinary 4-core machine, no GPU. Per photograph:</p>
+  <ol class="flow">
+    <li><b>Find the label</b><span>The cream paper label is located by colour and shape. It does three jobs: it is read for the text, it is the ruler (its known width converts pixels to centimetres) and its position anchors the swatch.</span></li>
+    <li><b>Find the swatch</b><span>The fold at the bottom of the top swatch and the pair of side edges are detected as edges at the die-cut swatch size, so a neighbouring swatch in a similar colour cannot leak in. Table, cover, curled corners and other swatches poking in are masked out.</span></li>
+    <li><b>Straighten to the grain</b><span>The cloth is rotated until check lines, slub streaks and weave rows fall into sharp rows and columns (projection-profile sharpness, 0.25° steps).</span></li>
+    <li><b>Even out the lighting – without touching the pattern</b><span>The photos mix window light, lamp light and the phone’s own shadow. The smooth part of that – both brightness and colour cast – is estimated and divided out. For checks, the pattern is measured first and excluded from the estimate, so a windowpane line is never “corrected” away. The fabric’s overall colour is kept: across all 24 fabrics the median colour of the digital image is within ΔE 2.1 of the photograph, typically 1.4 (a difference of about 2 is hard to see side by side).</span></li>
+    <li><b>Measure the repeat</b><span>For checks, plaids and windowpanes the repeat is measured in both directions by correlating bands of the swatch with each other – a real yarn-dyed line is both continuous and periodic, slubs and shadows are neither. If only one line of the check is in the picture, no method can measure the repeat, so the fabric is flagged and a person measures it.</span></li>
+    <li><b>Remove the label using real cloth</b><span>The area under the label is rebuilt by copying cloth from exactly one repeat away on the same swatch (or the adjacent strip for plains), feathered at the edges. No generative AI paints cloth – every pixel is photographed fabric.</span></li>
+    <li><b>Pick off the lint</b><span>Loose threads lying on the swatch are found as compact dark or off-colour marks that neither the rows nor the columns of the cloth explain, and covered with cloth from the same swatch. Pale slubs are left alone – they are the character of a linen and silk blend.</span></li>
+    <li><b>Cut a seamless tile</b><span>One or two exact repeats are cut and blended at the seams so the tile repeats without a join. This is what the suit builder wraps around the model.</span></li>
+    <li><b>Quality gate</b><span>Every label that was read automatically, and anything else uncertain – duplicate code, composition that does not total 100&nbsp;%, borderline pattern detection, small usable area – is marked “needs review” and listed at the end of the run. Open the library with <code>?admin</code> to see the marks.</span></li>
+  </ol>
+  <div class="callout"><b>What accuracy depends on.</b> The photos arrived in two sizes: 768 × 1024 px, and a later set at 1659 × 2212 px. When a sharper photo of a fabric is added it replaces the older one automatically; All 24 fabrics now use the larger photos. Original camera files sent “as document” would be sharper again. Colour is kept as photographed, under mixed shop lighting; for certified colour, photograph a grey card with the swatch. <br><br><b>Centimetres are an estimate.</b> Pattern repeats and the scale on the model are measured against the width of the paper label. The photos contain no ruler, so that width was estimated at 4&nbsp;cm by comparing the label with a finger in one of the photos; it could be off by about 10&nbsp;%. Measure one label, correct <code>label_width_cm</code> in <code>catalog/settings.json</code>, and everything follows.</div>
+  <h3>Reading the label</h3>
+  <p><span class="status built">Built</span> Local OCR (RapidOCR, free, runs on the CPU) reads each label at three enlargements and compares the readings. Measured on the 24 library photos: <b>24 of 24 fabric codes, 23 of 24 names and 17 of 24 compositions</b> read correctly, and nothing wrong was reported as certain. What it cannot read it leaves blank. For this prototype all 24 labels were read and checked by eye and stored in <code>catalog/labels.csv</code>, which the pipeline treats as verified.</p>
+  <p>The barcode on the label would be the most reliable source of the code, but it could not be decoded from any of the supplied photos: the bars are too small at this size. A close-up of the label, or MONTLINO’s own barcode list, would solve that.</p>
+  <p><span class="status next">Next step</span> A vision-model reader (<code>read_label_claude</code> in <code>pipeline/label_reader.py</code>, Claude via the Anthropic API) is written for the small print and is used when an API key is present. It has not been run, because no key was available, so treat it as untested until one photo has been put through it. Its answer goes through the same checks as OCR.</p>
+
+  <h2 id="organise">2 · Organising fabrics into collections <span class="status built">Built</span></h2>
+  <ul>
+    <li><b>Collection</b> comes from the code prefix on the label: <code>WLS-12</code> → collection <code>WLS</code>. A prefix the system has not seen creates a new collection automatically and flags it so someone can name it in <code>catalog/collections.json</code>. (The labels carry no collection name, so “Wool · Linen · Silk” is a working title for WLS.)</li>
+    <li><b>Unique fabric code</b> is the code printed on the swatch, so the digital library and the physical bunch always agree. The pipeline enforces uniqueness: a new photo claiming an existing code is parked under a temporary code and flagged. Once a person confirms it is the same fabric, the new photo replaces the old one, which is kept in the archive.</li>
+    <li><b>Category</b> (Solid / Windowpane / Plaid / Checks) and <b>weave</b> (Twill / Hopsack) come from the fabric name, cross-checked against the image: a fabric named “Windowpane” in which no repeat can be measured, or a “plain” in which one is, gets flagged.</li>
+    <li><b>Colour family</b> and the palette are measured from the cloth itself (dominant colours in Lab space) and drive the colour filter.</li>
+    <li>Everything lands in one file, <code>site/data/fabrics.json</code>. The library, the suit builder, the PDF and any integration read that file – there is no second copy to keep in step.</li>
+  </ul>
+
+  <h2 id="pdf">3 · Generating collection PDFs <span class="status built">Built</span></h2>
+  <p><code>node pipeline/build_catalogue.cjs</code> lays out one A4 catalogue per collection from the same data (cover, collection facts and index, fabric pages grouped by weave and pattern, a page of styled combinations rendered by the suit-builder engine) and prints it with headless Chromium. It is rebuilt on every run, so a new fabric is in the PDF the moment it is in the library. The download button on each collection always serves the latest file.</p>
+
+  <h2 id="add">4 · Adding new fabrics to the library <span class="status built">Built</span></h2>
+  <p>For the person adding fabrics there is one step: put the photo in the <code>inbox/</code> folder.</p>
+  <ol class="flow">
+    <li><b>Photograph the swatch</b><span>Whole swatch and its label in frame, flat, phone roughly square to the cloth, on a dark table. That is the entire shooting guide.</span></li>
+    <li><b>Upload to <code>inbox/</code></b><span>From a phone or laptop: GitHub → <i>inbox</i> → Add file → Upload files. Ten photos or two hundred, one upload.</span></li>
+    <li><b>The workflow runs by itself</b><span><code>.github/workflows/publish.yml</code> processes the new photos, rebuilds the lookbook and the PDFs, commits the results and republishes the site. The publishing part runs on GitHub and put this page online; processing a new photo has been tested on a copy of the repository, not yet on GitHub itself.</span></li>
+    <li><b>Confirm the label</b><span>Check the new row in <code>catalog/labels.csv</code> (it opens in Excel or Google Sheets), correct it if needed, set <i>verified</i> to yes and save. The next run applies the change, including a corrected fabric code.</span></li>
+  </ol>
+  <p>Locally it is the same three commands: <code>python pipeline/process_swatches.py</code>, <code>python pipeline/render_look.py --lookbook WLS</code>, <code>node pipeline/build_catalogue.cjs</code>. To withdraw a fabric: <code>python pipeline/process_swatches.py --remove WLS-12</code>.</p>
+  <p><span class="status next">Next step</span> For a team that should never see GitHub: a shared Google Drive / WhatsApp “swatch intake” number that forwards photos into <code>inbox/</code> (a small webhook), and a review screen in place of the CSV.</p>
+
+  <h2 id="integrate">5 · Integrating with MONTLINO’s website and WhatsApp sales</h2>
+  <h3>Website</h3>
+  <ul>
+    <li><span class="status built">Built</span> The library is a static site (HTML, CSS, JavaScript, images – no server, no database). It can live on a subdomain such as <code>fabrics.montlino.com</code>, or be embedded in an existing page with one <code>&lt;iframe&gt;</code>.</li>
+    <li><span class="status built">Built</span> <code>data/fabrics.json</code> is a public product feed: any site builder, e-commerce platform or ERP can pull codes, names, compositions and image URLs from it.</li>
+    <li><span class="status built">Built</span> Every fabric and every suit combination has its own link (<code>index.html#WLS-12</code>, <code>builder.html?jacket=WLS-12&amp;trousers=WLS-03</code>), so links can be placed on product pages, in emails and on QR codes on the physical bunches.</li>
+    <li><span class="status next">Next step</span> If MONTLINO’s site runs on Shopify / WooCommerce: a scheduled sync that creates or updates one product per fabric from the feed.</li>
+  </ul>
+  <h3>WhatsApp sales process</h3>
+  <ul>
+    <li><span class="status built">Built</span> <b>Enquire on WhatsApp</b> on every fabric opens a chat with the fabric code, name, composition and link already typed. Set MONTLINO’s sales number once in <code>catalog/settings.json</code>.</li>
+    <li><span class="status built">Built</span> <b>Share</b> in the suit builder sends the rendered combination as a picture, with both fabric codes, straight into WhatsApp from the tailor’s phone (system share sheet; on desktop it falls back to a WhatsApp message with the link).</li>
+    <li><span class="status built">Built</span> <code>pipeline/render_look.py</code> renders any jacket + trouser combination on the server, matching the on-screen result – the building block for automated replies.</li>
+    <li><span class="status next">Next step</span> <b>WhatsApp Business catalogue</b>: export <code>fabrics.json</code> as a Meta Commerce feed so every fabric appears in the catalogue inside the WhatsApp Business app, refreshed by the same workflow.</li>
+    <li><span class="status next">Next step</span> <b>Code look-up bot</b> on the WhatsApp Business Platform: a tailor sends <code>WLS-12</code> and gets the fabric image, specification and builder link back; sends <code>WLS-12 + WLS-03</code> and gets the rendered suit. This needs MONTLINO’s WhatsApp Business account and one small serverless function.</li>
+    <li><span class="status next">Next step</span> New-collection broadcast: when a collection PDF is generated, send it to the opted-in customer list as an approved template message.</li>
+  </ul>
+
+  <h2 id="builder">How the suit builder keeps the cloth accurate <span class="status built">Built</span></h2>
+  <p>The model is a 3D figure rendered once into a set of image layers (<code>pipeline/build_model_3d.py</code>): which pixels are jacket and which are trousers, how much light falls on each pixel, and – for every cloth pixel – where on the bolt of fabric it looks. The browser then lays the photographed fabric into those pixels and multiplies it by the light. Pattern, colour and slub therefore come from the real swatch, not from an AI drawing, and jacket and trousers are independent. A change is painted in the browser in a fraction of a second, with no server call. Buttons, tie and pocket square are separate layers on top.</p>
+  <div class="callout"><b>Limits.</b> The model is computer-generated (Microsoft Rocketbox avatar, MIT licence), shown from the front only, and the scale of a check on the suit depends on the estimated label width above. A studio photograph of a real model can replace it using the same files; the builder itself does not change.</div>
+
+  <h2 id="tools">Software, AI tools and technologies used</h2>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Tool</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Claude (Anthropic), via Claude Code</td><td>Wrote and tested the pipeline, the site and the suit-builder engine; read the 24 swatch labels from the photographs</td></tr>
+      <tr><td>Python 3 · OpenCV · NumPy · SciPy</td><td>Swatch detection, straightening, lighting correction, repeat measurement, label and lint removal, seamless tiles, model render passes</td></tr>
+      <tr><td>RapidOCR (ONNX Runtime)</td><td>Local label OCR</td></tr>
+      <tr><td>HTML · CSS · JavaScript (no framework) · Canvas 2D</td><td>Fabric library and suit builder</td></tr>
+      <tr><td>Node.js · Playwright · headless Chromium</td><td>PDF catalogue rendering, automated browser tests, the screen recording</td></tr>
+      <tr><td>Blender (Python module) · Microsoft Rocketbox avatar, MIT licence</td><td>Rendering the suit-builder model</td></tr>
+      <tr><td>FFmpeg</td><td>Encoding the screen recording</td></tr>
+      <tr><td>Git · GitHub Actions · GitHub Pages</td><td>Version history, the “photo in → site out” workflow, hosting</td></tr>
+      <tr><td>Montserrat · Cormorant Garamond (open-licence fonts)</td><td>Typography, self-hosted</td></tr>
+      <tr><td>Anthropic API (optional)</td><td>Vision reader for small print on labels – written, not yet run</td></tr>
+    </tbody>
+  </table></div>
+  <p>No generative image model was used on the fabrics.</p>
+
+  <h2 id="costs">Estimated monthly running costs</h2>
+  <p>Assumptions: about 200 new swatches a month, a few thousand library visits. Third-party prices change – treat the figures as estimates and check the current price lists before budgeting.</p>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Item</th><th>What it covers</th><th class="r">Per month</th></tr></thead>
+    <tbody>
+      <tr><td>Hosting – GitHub Pages</td><td>Library, suit builder, PDFs, images</td><td class="r">₹0</td></tr>
+      <tr><td>Automation – GitHub Actions</td><td>Processing photos, rebuilding PDFs, publishing (free for public repositories; a private one includes 2,000 minutes, a run takes a few)</td><td class="r">₹0</td></tr>
+      <tr><td>Image processing and local OCR</td><td>Open-source, runs inside the workflow</td><td class="r">₹0</td></tr>
+      <tr><td>WhatsApp click-to-chat and share</td><td>Enquiry and share buttons</td><td class="r">₹0</td></tr>
+      <tr><td>Custom domain (optional)</td><td><code>fabrics.montlino.com</code> is free if montlino.com is already owned</td><td class="r">₹0 – ₹100</td></tr>
+      <tr><td>Label reading by Claude (optional)</td><td>About 1,000 input and 400 output tokens per label → roughly $0.01 per label on Claude Opus 5.6 ($4 / $20 per million tokens); under $0.001 on Claude Haiku 5.5</td><td class="r">≈ ₹10 – ₹250</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="2">Prototype as delivered, including optional label reading</td><td class="r">≈ ₹0 – ₹350</td></tr></tfoot>
+  </table></div>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Later additions</th><th>What it covers</th><th class="r">Per month</th></tr></thead>
+    <tbody>
+      <tr><td>WhatsApp Business Platform</td><td>Automated code look-up replies are customer-initiated service conversations; broadcasts are billed by Meta per template message</td><td class="r">Usage-based</td></tr>
+      <tr><td>Shared WhatsApp inbox / no-code bot provider (optional)</td><td>Only if the sales team wants a team inbox product rather than the function above</td><td class="r">Subscription</td></tr>
+      <tr><td>Serverless function for the bot</td><td>Fits the free tier of the common providers at this volume</td><td class="r">₹0</td></tr>
+      <tr><td>Photographed model (optional)</td><td>One-off studio photo and masking, not a running cost</td><td class="r">One-off</td></tr>
+    </tbody>
+  </table></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>MONTLINO · Digital fabric library – assessment prototype.</div>
+    <div><a href="index.html">Library</a> · <a href="builder.html">Suit builder</a> · <a href="data/fabrics.json">Data (JSON)</a></div>
+  </div>
+</footer>
+<script>
+// the recording is a separate upload: hide its player until site/demo.mp4 is there
+fetch('demo.mp4', { method: 'HEAD' }).then(r => r.ok, () => location.protocol === 'file:').then(there => { if (!there) document.querySelectorAll('[data-video]').forEach(e => { e.style.display = 'none'; }); });
+</script>
+</body>
+</html>
