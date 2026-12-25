@@ -83,7 +83,7 @@ def main():
         print(f"{code}  colour dE {de if de is None else round(de, 1)}  seam {seam and round(seam, 2)}  {'; '.join(bad) or 'ok'}")
         fail += [f"{code}: {b}" for b in bad]
     des = [r[1] for r in res if r[1] is not None]
-    print(f"\n{len(fabs)} fabrics, colour dE median {np.median(des):.1f}, worst {max(des):.1f}")
+    print(f"\n{len(fabs)} fabrics" + (f", colour dE median {np.median(des):.1f}, worst {max(des):.1f}" if des else ", colour not checked: no original photographs in source/"))
     print("FAILED:\n  " + "\n  ".join(fail) if fail else "All library checks passed.")
     sys.exit(bool(fail))
 
