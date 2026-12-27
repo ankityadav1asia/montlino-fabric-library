@@ -1,0 +1,72 @@
+{
+  "about": "Copy to config.json and replace everything. Keep config.json private: it holds customer details. 'group' is the id of a group made with the WhatsApp Groups API; without one, messages go to and come from 'numbers'. Set company.sample to false only when the details are real.",
+  "company": {
+    "name": "MONTLINO",
+    "sample": true,
+    "address": "Sample address, replace with the registered address, Mumbai 400000",
+    "state": "Maharashtra",
+    "state_code": "27",
+    "gstin": "27DEMOM0000A1Z0",
+    "phone": "",
+    "email": "",
+    "gst_percent": 5,
+    "hsn": "5112",
+    "invoice_prefix": "MTL",
+    "bank": {
+      "holder": "MONTLINO (sample account)",
+      "name": "Sample Bank",
+      "account": "0000 0000 0001",
+      "ifsc": "DEMO0000001"
+    },
+    "pi_notes": "Fabric is reserved until the time shown above.\nSend the UTR / reference number in your WhatsApp group after paying.\nCut fabric cannot be returned."
+  },
+  "customers": [
+    {
+      "id": "c1",
+      "name": "Kanha Tailors (demo)",
+      "city": "Jaipur",
+      "address": "Sample Road 1, Jaipur 302000",
+      "state": "Rajasthan",
+      "state_code": "08",
+      "gstin": "08DEMOA0001A1Z0",
+      "whatsapp": {
+        "group": "",
+        "numbers": [
+          "910000000001"
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "name": "Sagar Menswear (demo)",
+      "city": "Mumbai",
+      "address": "Sample Road 2, Mumbai 400000",
+      "state": "Maharashtra",
+      "state_code": "27",
+      "gstin": "27DEMOB0002B1Z0",
+      "whatsapp": {
+        "group": "",
+        "numbers": [
+          "910000000002"
+        ]
+      }
+    }
+  ],
+  "whatsapp": {
+    "accounts": {
+      "group": "",
+      "numbers": [
+        "910000000011"
+      ]
+    },
+    "cutting": {
+      "group": "",
+      "numbers": [
+        "910000000021"
+      ]
+    },
+    "staff": [
+      "910000000031"
+    ]
+  }
+}

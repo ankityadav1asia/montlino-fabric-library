@@ -42,6 +42,7 @@ pre{background:#1c1b19;color:#e9e4d8;padding:14px 16px;border-radius:10px;overfl
     <nav class="nav" aria-label="Main">
       <a href="index.html">Library</a>
       <a href="builder.html">Suit Builder</a>
+      <a href="orders/index.html">Order Desk</a>
       <a href="automation.html" aria-current="page">How it works</a>
     </nav>
   </div>
@@ -117,6 +118,7 @@ pre{background:#1c1b19;color:#e9e4d8;padding:14px 16px;border-radius:10px;overfl
     <li><span class="status built">Built</span> <b>Share</b> in the suit builder sends the rendered combination as a picture, with both fabric codes, straight into WhatsApp from the tailor’s phone (system share sheet; on desktop it falls back to a WhatsApp message with the link).</li>
     <li><span class="status built">Built</span> <code>pipeline/render_look.py</code> renders any jacket + trouser combination on the server, matching the on-screen result – the building block for automated replies.</li>
     <li><span class="status next">Next step</span> <b>WhatsApp Business catalogue</b>: export <code>fabrics.json</code> as a Meta Commerce feed so every fabric appears in the catalogue inside the WhatsApp Business app, refreshed by the same workflow.</li>
+    <li><span class="status built">Built</span> <b>Order desk</b>: a customer’s WhatsApp order is read, checked against a Google Sheet, turned into a PI, passed to Accounts and Cutting, and invoiced. <a href="orders/how.html#video">Watch the video</a>, <a href="orders/index.html">try it with test data</a> or read <a href="orders/how.html">the rules and set-up</a>.</li>
     <li><span class="status next">Next step</span> <b>Code look-up bot</b> on the WhatsApp Business Platform: a tailor sends <code>WLS-12</code> and gets the fabric image, specification and builder link back; sends <code>WLS-12 + WLS-03</code> and gets the rendered suit. This needs MONTLINO’s WhatsApp Business account and one small serverless function.</li>
     <li><span class="status next">Next step</span> New-collection broadcast: when a collection PDF is generated, send it to the opted-in customer list as an approved template message.</li>
   </ul>
@@ -178,5 +180,6 @@ pre{background:#1c1b19;color:#e9e4d8;padding:14px 16px;border-radius:10px;overfl
 // the recording is a separate upload: hide its player until site/demo.mp4 is there
 fetch('demo.mp4', { method: 'HEAD' }).then(r => r.ok, () => location.protocol === 'file:').then(there => { if (!there) document.querySelectorAll('[data-video]').forEach(e => { e.style.display = 'none'; }); });
 </script>
+<script>document.fonts.ready.then(() => { document.querySelector('.nav').scrollLeft = 999; });</script>
 </body>
 </html>

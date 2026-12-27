@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 /package-lock.json
 /.pv/
+/orders/.env
+/orders/config.json
+/orders/data/
