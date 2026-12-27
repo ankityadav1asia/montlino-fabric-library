@@ -1,0 +1,22 @@
+[
+ {
+  "jacket": "WLS-10",
+  "trousers": "WLS-03",
+  "image": "looks/WLS-look-1.jpg"
+ },
+ {
+  "jacket": "WLS-12",
+  "trousers": "WLS-02",
+  "image": "looks/WLS-look-2.jpg"
+ },
+ {
+  "jacket": "WLS-14",
+  "trousers": "WLS-04",
+  "image": "looks/WLS-look-3.jpg"
+ },
+ {
+  "jacket": "WLS-16",
+  "trousers": "WLS-07",
+  "image": "looks/WLS-look-4.jpg"
+ }
+]

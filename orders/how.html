@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MONTLINO · Order desk: rules and set-up</title>
+<meta name="description" content="What the order desk does by itself, what waits for a person, how problems are handled, and how to connect WhatsApp and the Google Sheet.">
+<meta name="theme-color" content="#f5f2ec">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.doc{max-width:900px;margin:0 auto;padding:34px 20px 60px}
+.doc h1{font-size:clamp(32px,5vw,50px);margin:0 0 12px;text-wrap:balance}
+.doc h2{font-size:30px;margin:46px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+.doc p,.doc li{color:#3a3732;line-height:1.6}.doc p{margin:8px 0;max-width:70ch}
+.doc ul,.doc ol{padding-left:20px;margin:8px 0;max-width:72ch}.doc li{margin:7px 0}
+.doc .lead{font-size:17px}
+.scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.tbl th,.tbl td{text-align:left;padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl thead th{border-top:0;background:#efeae0;font-weight:600}
+.tbl tbody th{font-weight:600;width:24%}
+.who{color:#8f2b26;font-weight:600}
+.nobody{color:var(--muted)}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#ebe5d9;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.warn-box{background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:14px 18px;margin:16px 0}
+.warn-box p{margin:0}
+.src{font-size:13px}
+#video{margin:26px 0 0;scroll-margin-top:80px}#video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#1c1b19}#video figcaption{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8px;max-width:75ch}
+@media(max-width:640px){
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:auto!important}
+  .tbl tr{border-top:1px solid var(--line);padding:12px 14px}.tbl tbody tr:first-child{border-top:0}
+  .tbl th,.tbl td{border:0;padding:3px 0}
+  .tbl td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">MONTLINO<small>ORDER DESK</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Library</a>
+      <a href="../builder.html">Suit Builder</a>
+      <a href="index.html">Order Desk</a>
+      <a href="how.html" aria-current="page">Rules &amp; set-up</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <h1>What runs by itself, and what waits for a person</h1>
+  <p class="lead">The order desk takes an order from the customer’s WhatsApp message to the final invoice. Once WhatsApp is connected, nobody copies or forwards anything. People decide four things: whether the PI is right, whether the money arrived, when the cloth is cut, and when the invoice is made.</p>
+  <p><a class="btn accent" href="index.html">Open the order desk</a></p>
+  <figure id="video">
+    <video controls preload="none" playsinline poster="demo-poster.jpg" width="1920" height="1080" aria-label="Video of the order desk, from a WhatsApp order to the final invoice"><source src="demo.mp4" type="video/mp4">Your browser cannot play this video. <a href="demo.mp4">Download it</a>.</video>
+    <figcaption>One order from WhatsApp message to final invoice, then four problems and how they are handled. 1 minute 54, no sound. Recorded from this order desk with test data; WhatsApp and the Google Sheet are simulated.</figcaption>
+  </figure>
+
+  <h2>Step by step</h2>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Step</th><th>By itself</th><th>A person</th></tr></thead>
+    <tbody>
+      <tr><th>1. Order</th><td data-l="By itself">Reads fabric codes and metres from the message, in English, Hindi or a mix. Asks the customer when a line is unclear.</td><td data-l="A person" class="nobody">Only if it is still unclear after two questions</td></tr>
+      <tr><th>2. Stock</th><td data-l="By itself">Checks the Google Sheet and reserves the metres in the same step: all lines, or none.</td><td data-l="A person" class="nobody">Nobody</td></tr>
+      <tr><th>3. Draft PI</th><td data-l="By itself">Takes rates from the sheet, adds GST by state, and points out anything unusual.</td><td data-l="A person"><span class="who">Staff approve.</span> Can be switched to automatic.</td></tr>
+      <tr><th>4. PI to customer</th><td data-l="By itself">Gives the PI its number and sends the PDF with the bank details.</td><td data-l="A person" class="nobody">Nobody</td></tr>
+      <tr><th>5. Payment reference</th><td data-l="By itself">Reads the reference number and finds the PI it belongs to.</td><td data-l="A person" class="nobody">Staff type it in if the customer sends only a screenshot</td></tr>
+      <tr><th>6. Accounts</th><td data-l="By itself">Posts the reference, customer name and PI to the Accounts group at once.</td><td data-l="A person"><span class="who">Accounts check the bank</span> and reply OK or NO with the PI number. This always stays with a person.</td></tr>
+      <tr><th>7. Cutting</th><td data-l="By itself">Posts the PI to the Cutting group at the same moment, and says that the payment is still being checked.</td><td data-l="A person"><span class="who">Cutting reply CUT</span> with the PI number when finished.</td></tr>
+      <tr><th>8. Stock and status</th><td data-l="By itself">Takes the cut metres out of the sheet. The Orders tab is updated after every step.</td><td data-l="A person" class="nobody">Nobody</td></tr>
+      <tr><th>9. Final invoice</th><td data-l="By itself">Checks four things: paid in full, cut, stock updated, customer’s GST details on file. Then numbers the invoice and sends it.</td><td data-l="A person"><span class="who">Staff press the button.</span> Can be switched to automatic.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Accounts keep the last word on money because the order desk cannot see the bank account, and a reference number alone does not prove a payment.</p>
+  <p>Cutting is told as soon as the reference arrives. That is faster, but cloth may be cut before the money is confirmed. To wait for Accounts instead, change “Cutting gets the PI” in Settings.</p>
+
+  <h2>When something goes wrong</h2>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Problem</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><th>Unclear message</th><td>An unknown code, missing metres, “4-5 mtr” or yards are never guessed. The customer gets one question, and the answer completes the same order.</td></tr>
+      <tr><th>Not enough stock</th><td>Nothing is reserved and no PI is made. The customer sees what is available and can take that, change the order or cancel.</td></tr>
+      <tr><th>Two customers want the last metres</th><td>Orders are handled one after the other. The first gets the metres, the second is told they are gone.</td></tr>
+      <tr><th>Same order sent twice</th><td>The same customer, fabrics and metres within 24 hours: the customer is asked whether it is a second order. If WhatsApp itself delivers a message twice, the copy is ignored.</td></tr>
+      <tr><th>Google Sheet does not answer</th><td>The customer hears that stock is being checked. The desk tries again after 30 seconds, 2 minutes, then every 10 minutes. Nothing is promised until the sheet has answered.</td></tr>
+      <tr><th>A notification fails</th><td>Tried again after 30 seconds, 2 minutes and 10 minutes. Then a red notice appears on the order desk, with “Send again” and “Share by hand”. Messages to the other groups are not held up.</td></tr>
+      <tr><th>WhatsApp does not say whether it was sent</th><td>It is not repeated blindly, so nobody gets a cutting order twice. Staff see it and decide.</td></tr>
+      <tr><th>Payment not found</th><td>Cutting get HOLD at once and the customer is asked to check the number. When the money is found, Cutting get HOLD LIFTED.</td></tr>
+      <tr><th>Reference used before, or wrong amount</th><td>Accounts see a warning, and Cutting is not told until Accounts confirm.</td></tr>
+      <tr><th>Part payment</th><td>The customer is told the balance. There is no invoice until it is paid in full.</td></tr>
+      <tr><th>PI not paid in time</th><td>It expires after 24 hours, the customer is told, and the fabric can be sold again.</td></tr>
+      <tr><th>The server stops</th><td>Orders and incoming messages are saved before they are worked on, and it continues where it stopped.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Connecting WhatsApp</h2>
+  <p>WhatsApp has no official way for a program to read the groups you have today. These ways are allowed:</p>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Way</th><th>What it does</th><th>What it needs</th></tr></thead>
+    <tbody>
+      <tr><th>Share by hand</th><td data-l="What it does">Works with your present number and groups. Someone pastes the customer’s message in and presses “Share on WhatsApp” for each reply. Everything between is automatic.</td><td data-l="Needs">Nothing. Switch it on in Settings.</td></tr>
+      <tr><th>Official API, direct chats</th><td data-l="What it does">Fully automatic. Customers write to your number instead of a group; Accounts and Cutting staff each get the message.</td><td data-l="Needs">A number on the WhatsApp Cloud API, and a small server.</td></tr>
+      <tr><th>Official API, groups</th><td data-l="What it does">Fully automatic in groups. They must be new groups made through the API, joined by invite link, with at most 8 people.</td><td data-l="Needs">The same, plus Official Business Account status for the number.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn-box"><p><b>Do not register your everyday number.</b> Moving a number from the WhatsApp Business app to the API means deleting it from the app, and the message history goes with it. A partner can keep a number on both, but such a number cannot use API groups. A separate number for orders is safer.</p></div>
+  <p>Tools that remote-control WhatsApp Web can read normal groups, but they break WhatsApp’s terms and the number can be banned. They are not used here.</p>
+  <p>On the API, normal replies are possible for 24 hours after a person last wrote. After that WhatsApp accepts only a message template it has approved. This matters most for Accounts and Cutting, so have one approved and enter its name in the settings.</p>
+  <p class="src">Meta’s pages: <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/">groups</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers">phone numbers</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages">24-hour rule</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">prices</a>.</p>
+
+  <h2>Going live</h2>
+  <ol>
+    <li><b>Google Sheet.</b> Import <code>orders/google-sheet/montlino-stock-sheet.xlsx</code> into Google Sheets and replace the test stock and rates. Open Extensions, Apps Script, paste in <code>Code.gs</code>, and run <code>setup</code> once. It shows a token. Then choose Deploy, Web app: execute as you, access for anyone. The token keeps strangers out.</li>
+    <li><b>Company and customers.</b> Copy <code>orders/config.example.json</code> to <code>config.json</code>. Fill in your address, GSTIN, bank account, customers and the WhatsApp numbers. Ask your accountant to confirm the HSN code and GST rate; 5112 and 5% are assumptions for woollen suiting.</li>
+    <li><b>Keys.</b> Copy <code>orders/.env.example</code> to <code>.env</code> and fill in the sheet address, the token and a staff password. Your WhatsApp number goes here too.</li>
+    <li><b>Server.</b> Run <code>node orders/server.mjs</code> on a machine that is always on and has an https address. It needs Node.js 20.12 or newer and nothing else. GitHub Pages can show the demo, but cannot receive WhatsApp messages.</li>
+    <li><b>WhatsApp.</b> In your Meta app, set the webhook to <code>https://your-address/webhook</code>, subscribe to <code>messages</code>, and put the keys in <code>.env</code>. Without these keys the server runs with sharing by hand.</li>
+    <li><b>Trial.</b> Use two of your own phones first, then one friendly customer, then the rest.</li>
+  </ol>
+  <p>Keep <code>.env</code> and <code>config.json</code> off GitHub. This repository is public, and they hold keys and customer details.</p>
+
+  <h2>Running costs</h2>
+  <ul>
+    <li>The demo on GitHub Pages and the Google Sheet cost nothing extra in normal use.</li>
+    <li>A small always-on server is needed for automatic WhatsApp. The price depends on the host.</li>
+    <li>Meta charges for WhatsApp messages sent through the API and changed its prices on 1 October 2026. Check the price page above before you budget.</li>
+  </ul>
+
+  <h2>What has been tested</h2>
+  <ul>
+    <li>All rules, every situation on the order desk, and the screen on desktop and phone, with automatic tests.</li>
+    <li>The server and the Google Sheet script, against stand-ins for WhatsApp and Google.</li>
+    <li><b>Not yet:</b> a real WhatsApp number, a real Google Sheet, or real customer messages. The first live message may show something the stand-ins did not.</li>
+  </ul>
+  <p>All customers, GSTINs, bank details, rates and stock figures are invented. The order desk reads typed messages only; pictures and voice notes are passed to staff.</p>
+</main>
+<script>document.fonts.ready.then(() => { document.querySelector('.nav').scrollLeft = 999; });</script>
+</body>
+</html>

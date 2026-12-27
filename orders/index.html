@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MONTLINO · Order desk</title>
+<meta name="description" content="From a WhatsApp order to stock check, proforma invoice, payment, cutting and final invoice. Working prototype with test data.">
+<meta name="theme-color" content="#f5f2ec">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="orders.css">
+</head>
+<body class="orders-page">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">MONTLINO<small>ORDER DESK</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Library</a>
+      <a href="../builder.html">Suit Builder</a>
+      <a href="index.html" aria-current="page">Order Desk</a>
+      <a href="how.html">Rules &amp; set-up</a>
+    </nav>
+  </div>
+</header>
+
+<main class="od wrap">
+  <h1 class="vh">Order desk</h1>
+  <div class="od-bar" id="bar"></div>
+  <div class="od-switch" role="group" aria-label="Show"><button data-pane="wa" aria-pressed="true">WhatsApp</button><button data-pane="desk" aria-pressed="false">Order desk <i id="todo-n" hidden></i></button></div>
+  <div class="od-grid" data-pane="wa">
+    <section class="wa" aria-label="WhatsApp groups">
+      <div class="wa-tabs" id="chats" role="group" aria-label="Groups"></div>
+      <div class="wa-log" id="log" tabindex="0" aria-label="Messages" aria-live="polite"></div>
+      <div class="wa-ideas" id="ideas"></div>
+      <form class="wa-box" id="box" autocomplete="off"><textarea id="msg" rows="1" aria-label="Message" enterkeyhint="send"></textarea><button class="btn accent" type="submit">Send</button></form>
+    </section>
+    <section class="desk" aria-label="Staff">
+      <div class="desk-tabs" id="tabs" role="group" aria-label="View"></div>
+      <div class="desk-body" id="body"></div>
+    </section>
+  </div>
+  <noscript>This page needs JavaScript.</noscript>
+</main>
+<dialog id="login" class="od-login"><form method="dialog"><h2>Sign in</h2><label>Your name<input name="name" required maxlength="40" autocomplete="name"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><p class="err" role="alert"></p><button class="btn" type="submit">Sign in</button></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

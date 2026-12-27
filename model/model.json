@@ -1,0 +1,94 @@
+{
+  "width": 1200,
+  "height": 1800,
+  "px_per_cm": 9.0,
+  "uv_offset_cm": 160.0,
+  "uv_scale": 100.0,
+  "light_neutral": 128,
+  "garments": [
+    "jacket",
+    "trousers"
+  ],
+  "note": "Rendered from Microsoft Rocketbox avatar Business_Male_03 (MIT, see LICENSE-Rocketbox.txt) by pipeline/build_model_3d.py. Replace the pack with a photographed model to upgrade further.",
+  "overlays": {
+    "tie": {
+      "label": "Tie",
+      "default": "navy",
+      "options": [
+        {
+          "id": "navy",
+          "label": "Navy",
+          "src": "model/overlays/tie-navy.png",
+          "colour": "#1e284a"
+        },
+        {
+          "id": "burgundy",
+          "label": "Burgundy",
+          "src": "model/overlays/tie-burgundy.png",
+          "colour": "#621826"
+        },
+        {
+          "id": "silver",
+          "label": "Silver",
+          "src": "model/overlays/tie-silver.png",
+          "colour": "#b0b4bc"
+        },
+        {
+          "id": "green",
+          "label": "Forest green",
+          "src": "model/overlays/tie-green.png",
+          "colour": "#224232"
+        },
+        {
+          "id": "stripe",
+          "label": "Navy stripe",
+          "src": "model/overlays/tie-stripe.png",
+          "colour": "#1c2544"
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "src": "model/overlays/tie-black.png",
+          "colour": "#161618"
+        }
+      ]
+    },
+    "pocket": {
+      "label": "Pocket square",
+      "default": "white",
+      "options": [
+        {
+          "id": "white",
+          "label": "White",
+          "src": "model/overlays/pocket-white.png",
+          "colour": "#f4f3ef"
+        },
+        {
+          "id": "none",
+          "label": "None"
+        }
+      ]
+    },
+    "buttons": {
+      "label": "Buttons",
+      "default": "2",
+      "options": [
+        {
+          "id": "1",
+          "label": "1 button",
+          "src": "model/overlays/buttons-1.png"
+        },
+        {
+          "id": "2",
+          "label": "2 buttons",
+          "src": "model/overlays/buttons-2.png"
+        },
+        {
+          "id": "3",
+          "label": "3 buttons",
+          "src": "model/overlays/buttons-3.png"
+        }
+      ]
+    }
+  }
+}
